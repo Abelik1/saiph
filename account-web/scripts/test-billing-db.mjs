@@ -18,7 +18,7 @@ try {
   docker(["run", "--detach", "--rm", "--name", name,
     "--label", "saiph.purpose=billing-synthetic-test",
     "--env", "POSTGRES_PASSWORD=" + password, "--env", "POSTGRES_DB=saiph_billing_test",
-    "--publish", "127.0.0.1::5432", "postgres:16-alpine"]);
+    "--publish", "127.0.0.1::5432", "postgres:18-alpine"]);
   started = true;
   const port = docker(["port", name, "5432/tcp"]).split(":").at(-1);
   const url = "postgresql://postgres:" + password + "@127.0.0.1:" + port + "/saiph_billing_test";
